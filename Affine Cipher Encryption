@@ -1,0 +1,25 @@
+//Affine Cipher Encryption
+#include <bits/stdc++.h>
+using namespace std;
+int main()
+{
+    int n,i,a,b;
+    cout << "Enter Encrypted word: ";
+    string s;
+    getline(cin, s);
+    cout << "Enter Keys a & b: ";
+    cin >> a >> b;
+    n=s.size();
+    for(i=0; i<n; i++)
+    {
+        if(s[i]==' ')
+        {
+            cout << endl;
+        }
+        else
+        {
+            cout << s[i] << "--->" <<(char) ((((a*((int)(s[i]-65)))+b)%26)+65) << endl;
+        }
+    }
+    return 0;
+}
