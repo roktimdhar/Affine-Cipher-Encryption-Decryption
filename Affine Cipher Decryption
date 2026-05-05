@@ -1,0 +1,46 @@
+//Affine Cipher Decryption
+#include <bits/stdc++.h>
+using namespace std;
+int main()
+{
+    int n,i,a,b,x,j,y,p;
+    cout << "Enter Decrypted word: ";
+    string s;
+    getline(cin, s);
+    cout << "Enter Keys a & b: ";
+    cin >> a >> b;
+    n=s.size();
+    j=1;
+    while(1)
+    {
+        y=(26*j)+1;
+        if(y%a==0)
+        {
+            x=y/a;
+            break;
+        }
+        j++;
+    }
+    cout << "Modular inverse: " << x << endl;
+    for(i=0; i<n; i++)
+    {
+        p=x*((int)(s[i]-65-b));
+        float f= (p*1.00)/26;
+        if(s[i]==' ')
+        {
+            cout << endl;
+        }
+        else
+        {
+             if(p<0)
+        {
+           cout << s[i] << "--->" << (char)(((((int)f*(-1)+1)+f)*26)+65) <<endl;
+        }
+        else
+        {
+            cout << s[i] << "--->" <<(char) ((p%26)+65) << endl;
+        }
+        }
+    }
+return 0;
+}
